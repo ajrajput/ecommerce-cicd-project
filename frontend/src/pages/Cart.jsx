@@ -122,14 +122,9 @@ function Cart() {
               <strong>${cartTotal.toFixed(2)}</strong>
             </div>
 
-            <button
-              className="checkout-btn"
-              onClick={() =>
-                alert("Checkout functionality will be implemented next.")
-              }
-            >
-              Proceed to Checkout
-            </button>
+	    <Link to="/checkout" className="checkout-btn">
+	     Proceed to Checkout
+	     </Link>	
 
             <Link to="/products" className="continue-shopping-link">
               <ArrowLeft size={16} />
