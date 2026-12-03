@@ -1,0 +1,40 @@
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+
+import { CartProvider } from "./context/CartContext";
+import "./App.css";
+
+function App() {
+  return (
+    <CartProvider>
+      <BrowserRouter>
+        <div className="app">
+          <Navbar />
+
+          <Routes>
+            <Route path="/" element={<Home />} />
+	    <Route path="/products" element={<Products />} />
+            <Route
+              path="*"
+              element={
+                <main style={{ padding: "60px", textAlign: "center" }}>
+                  <h1>Page Under Development</h1>
+                  <p>This page is coming soon.</p>
+                </main>
+              }
+            />
+          </Routes>
+
+          <Footer />
+        </div>
+      </BrowserRouter>
+    </CartProvider>
+  );
+}
+
+export default App;
