@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import { env } from "./config/env.js";
+import { prisma } from "./config/database.js";
 
 const app = express();
 
@@ -36,13 +37,34 @@ const limiter = rateLimit({
 app.use("/api", limiter);
 
 // Health check
-app.get("/api/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "ShopSphere API is running",
-    environment: env.NODE_ENV,
-    timestamp: new Date().toISOString(),
-  });
+app.get("/api/health", async (req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+
+    res.status(200).json({
+      success: true,
+      message: "ShopSphere API is healthy",
+      services: {
+        api: "up",
+        database: "up",
+      },
+      environment: env.NODE_ENV,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error("Health check failed:", error.message);
+
+    res.status(503).json({
+      success: false,
+      message: "Service temporarily unavailable",
+      services: {
+        api: "up",
+        database: "down",
+      },
+      environment: env.NODE_ENV,
+      timestamp: new Date().toISOString(),
+    });
+  }
 });
 
 // 404 handler
