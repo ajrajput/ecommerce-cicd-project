@@ -1,0 +1,66 @@
+
+name: ShopSphere Production Deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Production VM
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Deploy application
+        shell: bash
+        run: |
+          set -e
+
+          APP_DIR="/var/www/ecommerce"
+
+          echo "Starting production deployment"
+
+          cd "$APP_DIR"
+
+          git fetch origin main
+          git reset --hard origin/main
+
+          test -f backend/.env
+
+          echo "Installing backend dependencies"
+          cd backend
+          npm ci
+
+          echo "Generating Prisma client"
+          npm run db:generate
+
+          echo "Running production migrations"
+          npx prisma migrate deploy
+
+          echo "Building frontend"
+          cd ../frontend
+          npm ci
+          npm run build
+
+          echo "Restarting backend"
+
+          cd ../backend
+
+          if pm2 describe shopsphere-api >/dev/null 2>&1; then
+            pm2 restart shopsphere-api --update-env
+          else
+            pm2 start npm --name shopsphere-api -- start
+          fi
+
+          pm2 save
+
+          echo "Deployment completed successfully"
