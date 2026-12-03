@@ -1030,3 +1030,46 @@ button {
     font-size: 28px;
   }
 }
+
+/* Product Card Details Navigation */
+
+.product-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-title-link:hover {
+  color: var(--primary);
+}
+
+.product-title-link h3 {
+  transition: color 0.2s ease;
+}
+
+.product-image > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.view-details-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #e7e7ed;
+  border-radius: 6px;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.view-details-link:hover {
+  background: #f0efff;
+  border-color: var(--primary);
+}

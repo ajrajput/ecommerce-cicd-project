@@ -1,11 +1,14 @@
 
-import { ShoppingCart, Star } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ShoppingCart, Star, Eye } from "lucide-react";
 
 function ProductCard({ product, onAddToCart }) {
   return (
     <div className="product-card">
       <div className="product-image">
-        <img src={product.image} alt={product.name} />
+        <Link to={`/products/${product.id}`}>
+          <img src={product.image} alt={product.name} />
+        </Link>
 
         <span className="product-category">
           {product.category}
@@ -13,7 +16,12 @@ function ProductCard({ product, onAddToCart }) {
       </div>
 
       <div className="product-info">
-        <h3>{product.name}</h3>
+        <Link
+          to={`/products/${product.id}`}
+          className="product-title-link"
+        >
+          <h3>{product.name}</h3>
+        </Link>
 
         <div className="product-rating">
           <Star size={16} fill="#f59e0b" color="#f59e0b" />
@@ -32,6 +40,14 @@ function ProductCard({ product, onAddToCart }) {
             Add
           </button>
         </div>
+
+        <Link
+          to={`/products/${product.id}`}
+          className="view-details-link"
+        >
+          <Eye size={16} />
+          View Details
+        </Link>
       </div>
     </div>
   );
