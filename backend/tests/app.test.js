@@ -1,7 +1,8 @@
 
-import { test } from "node:test";
+import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import request from "supertest";
+import { prisma } from "../src/config/database.js";
 
 import app from "../src/app.js";
 
@@ -51,4 +52,8 @@ test("API should allow configured frontend origin", async () => {
     response.headers["access-control-allow-credentials"],
     "true"
   );
+});
+// Disconnect database after all tests
+after(async () => {
+  await prisma.$disconnect();
 });

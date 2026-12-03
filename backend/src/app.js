@@ -4,6 +4,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import { env } from "./config/env.js";
 import { prisma } from "./config/database.js";
+import authRoutes from "./routes/auth.routes.js";
 
 const app = express();
 
@@ -35,6 +36,8 @@ const limiter = rateLimit({
 });
 
 app.use("/api", limiter);
+// Authentication routes
+app.use("/api/auth", authRoutes);
 
 // Health check
 app.get("/api/health", async (req, res) => {
